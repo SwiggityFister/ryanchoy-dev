@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Choy · Platform / DevOps Engineer (Azure)</title>
+<meta name="description" content="Ryan Choy — Azure Platform and DevOps Engineer based in Kuala Lumpur. Terraform, AKS, Azure DevOps, incident.io, SD-WAN and FortiGate networking across 13 sites.">
+<link rel="canonical" href="https://www.ryanchoy.dev/">
+<meta property="og:title" content="Ryan Choy · Platform / DevOps Engineer (Azure)">
+<meta property="og:description" content="Azure Platform and DevOps Engineer. Terraform, AKS, on-call and incident response, multi-site networking.">
+<meta property="og:url" content="https://www.ryanchoy.dev/">
+<meta property="og:image" content="https://www.ryanchoy.dev/assets/og-portrait.jpg">
+<link rel="icon" href="assets/portrait.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  // apply saved theme before paint
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  :root {
+    --canvas: #ffffff;
+    --ink: #121212;
+    --ink-soft: #242423;
+    --muted: #75756e;
+    --line: #e4e1db;
+    --line-strong: #121212;
+    --accent: #1f6fe5;
+    --pill-bg: rgba(255, 255, 255, 0.78);
+    --pill-active: #efebe4;
+    --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  :root[data-theme="dark"] {
+    --canvas: #121211;
+    --ink: #ecebe8;
+    --ink-soft: #d6d5d1;
+    --muted: #8e8d87;
+    --line: #2b2a28;
+    --line-strong: #ecebe8;
+    --accent: #6ea4ff;
+    --pill-bg: rgba(30, 30, 28, 0.78);
+    --pill-active: #2b2a28;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--canvas); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s, color .25s;
+  }
+  a { color: inherit; }
+  .skip { position: absolute; left: -999px; top: 8px; }
+  .skip:focus { left: 8px; background: var(--ink); color: var(--canvas); padding: 6px 10px; z-index: 50; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
+
+  /* header */
+  header.wrap { padding-top: 56px; padding-bottom: 72px; }
+  .id { display: flex; align-items: center; gap: 14px; }
+  .id img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+  .id h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  .id h1 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .id p { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+  .headline {
+    font-size: clamp(40px, 6.4vw, 68px); font-weight: 300; letter-spacing: -0.03em;
+    line-height: 1.08; margin: 64px 0 36px;
+  }
+  .headline span { display: inline-block; opacity: 0; transform: translateY(10px); animation: rise .6s ease forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .summary { max-width: 656px; color: var(--muted); font-size: 17.3px; line-height: 1.6; }
+  .reach { margin-top: 28px; font-size: 17px; }
+  .reach a { text-underline-offset: 3px; }
+  .icon { display: inline-flex; vertical-align: -4px; width: 22px; height: 22px; align-items: center; justify-content: center; color: var(--ink); }
+  .icon svg { width: 19px; height: 19px; }
+
+  /* sections */
+  section { padding: 56px 0; }
+  .sec { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+  .sec-label { position: sticky; top: 32px; align-self: start; font-size: 14px; font-weight: 500; padding-top: 18px; }
+  .sec-label small { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .sec-body { border-top: 1px solid var(--line); position: relative; padding-top: 18px; }
+  .sec-body::before { content: ""; position: absolute; top: -1px; left: 0; width: 56px; height: 1px; background: var(--line-strong); }
+
+  /* work */
+  .jobs { list-style: none; }
+  .job { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 6px 0 40px; }
+  .when { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 5px; letter-spacing: .02em; }
+  .job h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.6; }
+  .job h3 span { color: var(--muted); font-weight: 400; }
+  .where { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+  .lead { color: var(--muted); margin-bottom: 12px; }
+  .job ul { list-style: none; }
+  .job li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink-soft); }
+  .job li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+
+  /* selected work */
+  .project { display: block; text-decoration: none; max-width: 420px; }
+  .project .thumb { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--line); }
+  .project img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+  .project:hover img { transform: scale(1.03); }
+  .project-head { display: flex; justify-content: space-between; gap: 16px; margin: 18px 0 10px; }
+  .project h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.35; }
+  .project h3 .arr { color: var(--accent); display: inline-block; transition: transform .2s; }
+  .project:hover h3 .arr { transform: translate(2px, -2px); }
+  .project .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+  .project p { color: var(--muted); font-size: 16px; margin-bottom: 8px; }
+  .project p b { color: var(--ink); font-weight: 500; }
+
+  /* definition rows */
+  .rows .row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .rows .row:first-child { padding-top: 6px; }
+  .rows dt { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 4px; letter-spacing: .02em; }
+  .rows dd { font-size: 17.3px; letter-spacing: -0.01em; }
+  .rows dd .sep { color: var(--muted); margin: 0 6px; }
+  .rows dd .lvl { color: var(--muted); }
+
+  /* education */
+  .edu { list-style: none; }
+  .edu li { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 6px 0 22px; }
+  .edu h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.012em; }
+  .edu h3 span { color: var(--muted); font-weight: 400; }
+
+  /* contact */
+  .big-mail {
+    display: inline-flex; align-items: flex-start; gap: 6px; text-decoration: none;
+    font-size: clamp(28px, 4.6vw, 44px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2;
+    word-break: break-all;
+  }
+  .big-mail .arr { color: var(--accent); transition: transform .2s; }
+  .big-mail:hover .arr { transform: translate(3px, -3px); }
+  .elsewhere { margin-top: 22px; display: flex; gap: 18px; align-items: center; }
+  .elsewhere .site { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-underline-offset: 4px; }
+  .elsewhere .icon { color: var(--muted); }
+  .elsewhere .icon:hover { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 120px; }
+  footer .wrap { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+  /* floating nav */
+  .pill {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20;
+    display: flex; align-items: center; gap: 2px; padding: 5px;
+    background: var(--pill-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none;
+  }
+  .pill::-webkit-scrollbar { display: none; }
+  .pill a {
+    font-size: 13px; text-decoration: none; color: var(--ink); white-space: nowrap;
+    padding: 7px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .2s;
+  }
+  .pill a:hover { background: var(--pill-active); }
+  .pill a.on::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .pill .div { width: 1px; height: 18px; background: var(--line); margin: 0 4px; flex: none; }
+  .pill button {
+    border: 0; background: none; color: var(--ink); cursor: pointer; flex: none;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  }
+  .pill button:hover { background: var(--pill-active); }
+  .pill button svg { width: 16px; height: 16px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .headline span { opacity: 1; transform: none; transition: none; animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .sec { grid-template-columns: 1fr; gap: 8px; }
+    .sec-label { position: static; padding-top: 0; }
+    .job, .rows .row, .edu li { grid-template-columns: 1fr; gap: 4px; }
+    .headline { margin-top: 44px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="wrap">
+  <div class="id">
+    <img src="assets/portrait.webp" alt="Portrait of Ryan Choy" width="100" height="100">
+    <div>
+      <h1>RYAN CHOY<span class="sr"> — Platform / DevOps Engineer (Azure)</span></h1>
+      <p>Platform / DevOps Engineer (Azure) · Kuala Lumpur, Malaysia</p>
+    </div>
+  </div>
+
+  <p class="headline" aria-hidden="true"><span>Platform</span> <span style="animation-delay:.08s">/</span> <span style="animation-delay:.16s">DevOps</span> <span style="animation-delay:.24s">Engineer</span> <span style="animation-delay:.32s">(Azure)</span></p>
+
+  <p class="summary">Azure Platform and DevOps Engineer at Skyports, building and automating the cloud and network infrastructure behind drone delivery and vertiport sites: 13 sites so far across the UK, Europe, the US, Singapore and the UAE. I define infrastructure and alerting as code in Terraform, ship it through Azure DevOps CI/CD pipelines, and run containerised workloads on AKS. I also built the team's on-call and incident process on incident.io, bringing response times from up to 2 days to within a 2-hour SLA. A strong networking background (SD-WAN, FortiGate, VPN) sets me apart from most DevOps engineers. Promoted from IT Operations Engineer in late 2024.</p>
+
+  <p class="reach">The best way to reach me is <a href="mailto:ryan.choyjiahao@gmail.com">email</a>, or find me on
+    <a class="icon" href="https://linkedin.com/in/ryan-choy-72006a55" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z"/></svg></a>
+    <a class="icon" href="https://github.com/SwiggityFister" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>.
+    My site: <a href="https://www.ryanchoy.dev/">ryanchoy.dev</a>.</p>
+</header>
+
+<main id="content">
+  <section id="work">
+    <div class="wrap sec">
+      <h2 class="sec-label">Work<small>01</small></h2>
+      <div class="sec-body">
+        <ol class="jobs">
+          <li class="job reveal">
+            <p class="when">Nov 2024 — Present</p>
+            <div>
+              <h3>Skyports Infrastructure <span>— Infrastructure Engineer / Platform Engineer</span></h3>
+              <p class="where">London</p>
+              <p class="lead">Run containerised services on AKS, built with Docker and deployed through Azure DevOps CI/CD pipelines with rolling updates, so releases go out without downtime</p>
+              <ul>
+                <li>Define Azure infrastructure and monitoring alerts as code in Terraform, version-controlled and deployed through Azure DevOps, replacing manual portal setup with consistent, repeatable environments</li>
+                <li>Automated infrastructure provisioning with Terraform and PowerShell, cutting new environment and site build time from days to a few hours</li>
+                <li>Rolled out incident.io and designed the on-call paging rota and escalation policies, cutting response to critical incidents from up to 2 days to within 2 hours, in line with SLA</li>
+                <li>Designed a standard baseline network setup (VNets, site-to-site VPN, firewall policy) now used as the template for every new project, removing one-off builds and configuration drift</li>
+                <li>Design, deploy and run the network for 13 sites across 5 regions, with SD-WAN and LTE/5G failover so sites stay online when the main fibre link drops, and VLANs keeping operational, corporate and guest traffic apart</li>
+                <li>Lead the network work on Project CROFT (drone deliveries to remote areas) and Vertiport DXV Dubai, including 5G and private small-cell setup</li>
+                <li>Manage firewall policy for every site centrally in FortiManager, with FortiAnalyzer logging and monitoring so problems get caught before users notice</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <p class="when">Jan 2023 — Oct 2024</p>
+            <div>
+              <h3>IT Operations Engineer</h3>
+              <ul>
+                <li>Automated service desk and asset workflows with Power Automate, Freshservice and PowerShell, cutting manual work by around 50%</li>
+                <li>Built Power BI dashboards giving managers a live view of tickets, assets and response times</li>
+                <li>Worked with senior engineers and business teams to deliver IT projects across the company</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <p class="when">Aug 2022 — Dec 2022</p>
+            <div>
+              <h3>Open Medical Ltd <span>— IT System Analyst</span></h3>
+              <ul>
+                <li>Supported clients by phone and email, fixed issues and escalated to engineers where needed</li>
+                <li>Maintained system configuration in YAML and worked with developers to track down bugs</li>
+                <li>Ran system, network, security and usability testing before releases</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <p class="when">Dec 2021 — Dec 2022</p>
+            <div>
+              <h3>Upwork <span>— Freelance Network Engineer (part-time)</span></h3>
+              <ul>
+                <li>Configured and maintained Cisco and Fortinet routers, switches and firewalls for client LAN, WAN and wireless networks</li>
+                <li>Monitored network and telephony equipment and tuned it to handle peak load</li>
+                <li>Advised clients on hardware and vendor choices for upgrades</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap sec">
+      <h2 class="sec-label">Selected work<small>02</small></h2>
+      <div class="sec-body">
+        <a class="project reveal" href="https://www.skyportsdroneservices.com/news/consortium-launched-to-explore-5g-enabled-drone-deliveries-in-hard-to-reach-areas" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/croft-5g-mast.jpg" alt="5G Mast" loading="lazy"></div>
+          <div class="project-head">
+            <h3>Project CROFT: 5G-connected drone deliveries for remote Orkney <span class="arr" aria-hidden="true">↗</span></h3>
+            <span class="meta">Orkney Island · 2024</span>
+          </div>
+          <p>A UK Space Agency–funded consortium (under ESA's ARTES 5G/6G programme) with Satellite Applications Catapult (SAC), Cranfield University and other partners, studying how 5G and satellite connectivity can support drone deliveries of essential supplies to Scotland's island communities.</p>
+          <p><b>My role</b> Lead network engineer. I went from no 5G background to leading the network work in 1.5 months, then led it for 8-9 months.</p>
+          <p><b>Built</b> Procured and installed a 5G mast for drone operations, and set up the cabling to its 5G radios.</p>
+          <p><b>Result</b> Delivered successfully, and the project has moved on to Phase 3.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap sec">
+      <h2 class="sec-label">Skills<small>03</small></h2>
+      <div class="sec-body">
+        <dl class="rows" data-split>
+          <div class="row reveal"><dt>Cloud &amp; DevOps</dt><dd>Azure (AKS, Load Balancer)|Azure DevOps CI/CD pipelines|Terraform (infrastructure as code)|Docker|Kubernetes|Ansible|Linux|Cloudflare</dd></div>
+          <div class="row reveal"><dt>Observability</dt><dd>Grafana|Prometheus|Azure Monitor alerts|incident.io|on-call and incident response</dd></div>
+          <div class="row reveal"><dt>Networking</dt><dd>SD-WAN|LTE/5G failover|VLANs|IP address management (IPAM) across VNets and sites|site-to-site and remote-access VPN|OSPF|BGP (fundamentals)|private 5G / small cells</dd></div>
+          <div class="row reveal"><dt>Security</dt><dd>FortiGate|FortiManager|FortiAnalyzer|Cisco|Ubiquiti|firewall policy and hardening</dd></div>
+          <div class="row reveal"><dt>Automation</dt><dd>PowerShell|Bash|Power Automate|Power BI|Freshservice|Microsoft 365</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap sec">
+      <h2 class="sec-label">Education<small>04</small></h2>
+      <div class="sec-body">
+        <ol class="edu">
+          <li class="reveal"><p class="when">2018 — 2021</p><h3>Northumbria University <span>— BSc (Hons), Computer Network and Cybersecurity, 2:1</span></h3></li>
+          <li class="reveal"><p class="when"></p><h3>Taylor's University, Lakeside, Malaysia <span>— Foundation in Computing</span></h3></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <div class="wrap sec">
+      <h2 class="sec-label">Also<small>05</small></h2>
+      <div class="sec-body">
+        <dl class="rows">
+          <div class="row reveal"><dt>Certifications</dt><dd>Cisco Certified Network Associate (CCNA) – Routing &amp; Switching<span class="sep">/</span>CompTIA Network+ (2024)<span class="sep">/</span>Working towards HashiCorp Terraform Associate</dd></div>
+          <div class="row reveal"><dt>Languages</dt><dd>English <span class="lvl">native</span><span class="sep">/</span>Mandarin <span class="lvl">fluent</span><span class="sep">/</span>Malay <span class="lvl">fluent</span><span class="sep">/</span>Cantonese <span class="lvl">fluent</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap sec">
+      <h2 class="sec-label">Contact<small>06</small></h2>
+      <div class="sec-body">
+        <a class="big-mail" href="mailto:ryan.choyjiahao@gmail.com">ryan.choyjiahao@gmail.com<span class="arr" aria-hidden="true">↗</span></a>
+        <div class="elsewhere">
+          <a class="site" href="https://www.ryanchoy.dev/">ryanchoy.dev</a>
+          <a class="icon" href="https://linkedin.com/in/ryan-choy-72006a55" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.730-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z"/></svg></a>
+          <a class="icon" href="https://github.com/SwiggityFister" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.750 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr">2026</span> RYAN CHOY</div></footer>
+
+<nav class="pill" aria-label="Sections">
+  <a href="#work">Work</a>
+  <a href="#projects">Selected work</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#more">Also</a>
+  <a href="#contact">Contact</a>
+  <span class="div"></span>
+  <button id="theme" type="button" aria-label="Switch light and dark mode">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</nav>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // skill lists: "a|b|c" -> a / b / c
+  document.querySelectorAll("[data-split] dd").forEach(dd => {
+    const parts = dd.textContent.split("|");
+    dd.textContent = "";
+    parts.forEach((p, i) => {
+      if (i) { const s = document.createElement("span"); s.className = "sep"; s.textContent = "/"; dd.appendChild(s); }
+      dd.appendChild(document.createTextNode(p));
+    });
+  });
+
+  // theme toggle
+  const root = document.documentElement;
+  if (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+  document.getElementById("theme").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // active section in the pill nav
+  const links = [...document.querySelectorAll(".pill a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section").forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
